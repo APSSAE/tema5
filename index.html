@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎯 Desafío TEMA 5: La Jubilación (50 Preguntas)</title>
+    <style>
+        :root {
+            --color-principal: #004d99; /* Azul Seguridad Social */
+            --color-secundario: #f4b400; /* Amarillo */
+            --color-acierto: #4CAF50; /* Verde */
+            --color-fallo: #f44336; /* Rojo */
+            --color-fondo: #f0f4f7;
+            --color-card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-fondo);
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--color-card);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--color-principal);
+            text-align: center;
+            border-bottom: 3px solid var(--color-secundario);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        #quiz-container {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        #question-text {
+            font-size: 1.3em;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .options-group button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 2px solid var(--color-principal);
+            border-radius: 8px;
+            background-color: var(--color-card);
+            color: var(--color-principal);
+            font-size: 1em;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .options-group button:hover:not(:disabled) {
+            background-color: var(--color-principal);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 77, 153, 0.3);
+        }
+
+        .options-group button:disabled {
+            cursor: default;
+        }
+
+        .correct {
+            background-color: var(--color-acierto) !important;
+            color: white !important;
+            border-color: var(--color-acierto) !important;
+            font-weight: bold;
+        }
+
+        .incorrect {
+            background-color: var(--color-fallo) !important;
+            color: white !important;
+            border-color: var(--color-fallo) !important;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+
+        #feedback-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        #feedback-box.correct-feedback {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--color-acierto);
+        }
+
+        #feedback-box.incorrect-feedback {
+            background-color: #ffebee;
+            border-left: 5px solid var(--color-fallo);
+        }
+
+        #feedback-box h4 {
+            margin-top: 0;
+            font-size: 1.1em;
+            color: var(--color-principal);
+        }
+        
+        #feedback-box .justification-text {
+            margin-bottom: 10px;
+        }
+        
+        #feedback-box .ley-reference {
+            font-weight: bold;
+            color: #004d99;
+            font-size: 0.9em;
+            display: block;
+            margin-top: 5px;
+        }
+
+        #next-button {
+            display: none;
+            margin-top: 20px;
+            padding: 12px 25px;
+            font-size: 1em;
+            background-color: var(--color-secundario);
+            color: #333;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-weight: bold;
+        }
+
+        #next-button:hover {
+            background-color: #e0a800;
+        }
+
+        #results-screen {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .score-display {
+            font-size: 3em;
+            color: var(--color-acierto);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .repaso-list {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            border-top: 2px dashed #ccc;
+            margin-top: 20px;
+            padding-top: 15px;
+        }
+
+        .repaso-list li {
+            background-color: #ffebee;
+            margin-bottom: 8px;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 4px solid var(--color-fallo);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background-color: var(--color-principal);
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎯 Desafío TEMA 5: La Jubilación (50 Preguntas)</h1>
+        <p style="text-align: center; font-style: italic;">Jubilación ordinaria, anticipada, demorada y modalidades de compatibilidad.</p>
+    </header>
+
+    <div id="quiz-container">
+        <p><strong>Pregunta <span id="current-q">1</span> de 50</strong></p>
+        <div class="progress-bar"><div id="progress" class="progress"></div></div>
+        <p id="question-text"></p>
+        
+        <div class="options-group" id="options-group">
+            </div>
+
+        <div id="feedback-box">
+            <h4 id="feedback-title"></h4>
+            <p class="justification-text" id="feedback-text"></p>
+            <span class="ley-reference" id="ley-reference"></span>
+        </div>
+
+        <button id="next-button">Siguiente Pregunta →</button>
+    </div>
+
+    <div id="results-screen">
+        <h2>🎉 ¡Desafío de Tema 5 Completado! 🎉</h2>
+        <p style="font-size: 1.1em;">Has finalizado el repaso del Tema 5: La Jubilación.</p>
+        <div class="score-display"><span id="final-score">0</span> / 50</div>
+        <p style="font-size: 1.5em; font-weight: bold;">Porcentaje de Aciertos: <span id="final-percentage">0%</span></p>
+        
+        <div id="final-message" style="margin-top: 20px; padding: 15px; border-radius: 8px; font-size: 1.1em; font-weight: 500;"></div>
+
+        <h3>📚 Conceptos a Repasar en Profundidad:</h3>
+        <ul id="repaso-list" class="repaso-list">
+            </ul>
+        <button onclick="window.location.reload()" style="margin-top: 30px; padding: 10px 20px; background-color: var(--color-principal); color: white; border: none; border-radius: 6px; cursor: pointer;">Volver a Empezar</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        // TEMA 5: LA JUBILACIÓN (50 preguntas)
+        
+        // I. JUBILACIÓN ORDINARIA (JO)
+        {
+            q: "¿Cuál es el periodo mínimo de cotización exigido para acceder a la pensión contributiva de jubilación?",
+            options: [
+                "10 años.",
+                "15 años.",
+                "20 años.",
+                "12 años."
+            ],
+            answer: 1,
+            justification: "Se exige un periodo mínimo de cotización de 15 años (Art. 205.1.b TRLGSS).",
+            article: "Art. 205.1.b TRLGSS",
+            topic: "Jubilación Ordinaria - Carencia Mínima"
+        },
+        {
+            q: "Para la jubilación ordinaria, de los 15 años de cotización mínima, ¿cuánto tiempo debe estar comprendido dentro de los 15 años inmediatamente anteriores al hecho causante?",
+            options: [
+                "Al menos 2 años.",
+                "Al menos 5 años.",
+                "Al menos 1 año.",
+                "No se exige periodo específico."
+            ],
+            answer: 0,
+            justification: "Al menos 2 años deben estar comprendidos dentro de los 15 años inmediatamente anteriores al hecho causante (Art. 205.1.b TRLGSS).",
+            article: "Art. 205.1.b TRLGSS",
+            topic: "Jubilación Ordinaria - Carencia Específica"
+        },
+        {
+            q: "El hecho causante de la jubilación ordinaria se produce:",
+            options: [
+                "El día de la solicitud de la pensión.",
+                "El día que el trabajador cumple la edad legal.",
+                "El día del cese en el trabajo, si se solicita en los 3 meses posteriores.",
+                "El día en que el interesado cesa en la actividad laboral o, en su caso, en que cumple la edad legal."
+            ],
+            answer: 3,
+            justification: "El hecho causante se entiende producido el día del cese en el trabajo o en el cumplimiento de la edad legal, si no estaba en activo (Art. 205 TRLGSS).",
+            article: "Art. 205 TRLGSS",
+            topic: "Jubilación Ordinaria - Hecho Causante"
+        },
+        {
+            q: "¿Cuál es la edad legal de jubilación ordinaria en 2025 para un trabajador con menos de 38 años cotizados?",
+            options: [
+                "65 años.",
+                "66 años y 8 meses.",
+                "66 años y 6 meses.",
+                "67 años."
+            ],
+            answer: 2,
+            justification: "Según la legislación transitoria de 2025, la edad legal para cotizaciones inferiores a 38 años se sitúa en 66 años y 6 meses (Art. 205 TRLGSS y disp. transitoria). *Nota: Los datos de cotización pueden variar anualmente.*",
+            article: "Art. 205 TRLGSS",
+            topic: "Jubilación Ordinaria - Edad Legal 2025"
+        },
+        {
+            q: "La Base Reguladora de la pensión de jubilación se calcula tomando las Bases de Cotización de un periodo de:",
+            options: [
+                "Los 15 años inmediatamente anteriores al cese.",
+                "Los 24 meses anteriores.",
+                "Los 300 meses (25 años) anteriores al mes previo al hecho causante.",
+                "Los últimos 500 días cotizados."
+            ],
+            answer: 2,
+            justification: "El periodo de cálculo es de 300 meses (25 años) anteriores al mes previo al hecho causante (Art. 209.1 TRLGSS).",
+            article: "Art. 209.1 TRLGSS",
+            topic: "Jubilación Ordinaria - BR (Periodo)"
+        },
+        {
+            q: "¿Qué porcentaje de la Base Reguladora corresponde a un trabajador que ha cotizado exactamente 15 años (periodo mínimo)?",
+            options: [
+                "100% de la BR.",
+                "50% de la BR.",
+                "60% de la BR.",
+                "75% de la BR."
+            ],
+            answer: 1,
+            justification: "Con el periodo mínimo de 15 años cotizados se obtiene el 50% de la BR (Art. 210 TRLGSS).",
+            article: "Art. 210.1 TRLGSS",
+            topic: "Jubilación Ordinaria - Porcentaje Mínimo"
+        },
+        {
+            q: "Para obtener el 100% de la Base Reguladora, se exigirá una cotización total de (en 2025):",
+            options: [
+                "37 años y 9 meses.",
+                "36 años y 6 meses.",
+                "38 años.",
+                "40 años."
+            ],
+            answer: 3,
+            justification: "En la legislación actual, para alcanzar el 100% de la BR se exigen 38 años de cotización. *Nota: Esto depende de la DT de la Ley, pero 38 años es el objetivo a partir de 2027 (Art. 210 TRLGSS).*",
+            article: "Art. 210 TRLGSS",
+            topic: "Jubilación Ordinaria - 100% BR (2025)"
+        },
+        {
+            q: "El complemento a mínimos de la pensión de jubilación se aplica cuando:",
+            options: [
+                "La pensión es inferior al IPREM.",
+                "La pensión es inferior a la cuantía mínima fijada legalmente y el beneficiario no supera el límite de rentas establecido.",
+                "El beneficiario tiene cargas familiares.",
+                "El beneficiario cotizó menos de 10 años."
+            ],
+            answer: 1,
+            justification: "Se aplica el complemento a mínimos si la pensión no alcanza la cuantía mínima legal y el beneficiario carece de rentas suficientes (Art. 60 TRLGSS).",
+            article: "Art. 60 TRLGSS",
+            topic: "Jubilación Ordinaria - Complemento Mínimo"
+        },
+        {
+            q: "¿Cuál es el límite máximo de la pensión de jubilación, con carácter general?",
+            options: [
+                "12 veces el SMI.",
+                "La cuantía fijada anualmente en la Ley de Presupuestos Generales del Estado.",
+                "El 200% del IPREM.",
+                "No existe límite máximo."
+            ],
+            answer: 1,
+            justification: "El límite máximo de las pensiones públicas se fija anualmente en la Ley de Presupuestos Generales del Estado (Art. 57 TRLGSS).",
+            article: "Art. 57 TRLGSS",
+            topic: "Jubilación Ordinaria - Límite Máximo"
+        },
+        {
+            q: "Si un trabajador está en una situación de alta asimilada sin obligación de cotizar (AASC), ¿cuál es el requisito de cotización que se exige para poder acceder a la pensión de jubilación?",
+            options: [
+                "15 años inmediatamente anteriores al cese.",
+                "360 días en los 6 años anteriores a la SLD.",
+                "Haber cotizado al menos 2 años en los 10 años inmediatamente anteriores a la AASC.",
+                "No hay requisito adicional."
+            ],
+            answer: 2,
+            justification: "Se exige haber cotizado al menos 2 años en los 10 años inmediatamente anteriores a la AASC (Art. 205.1 TRLGSS).",
+            article: "Art. 205.1 TRLGSS",
+            topic: "Jubilación Ordinaria - AASC Requisito"
+        },
+
+        // II. JUBILACIÓN ANTICIPADA (JA) Y OTRAS MODALIDADES
+        {
+            q: "La Jubilación Anticipada (JA) por voluntad del trabajador permite un adelanto de la edad ordinaria de hasta:",
+            options: [
+                "2 años.",
+                "4 años.",
+                "3 años.",
+                "1 año."
+            ],
+            answer: 0,
+            justification: "La JA por voluntad del interesado (cese voluntario) permite adelantar hasta 2 años la edad ordinaria (Art. 207 TRLGSS).",
+            article: "Art. 207 TRLGSS",
+            topic: "Jubilación Anticipada Voluntaria - Adelanto"
+        },
+        {
+            q: "El requisito de carencia de cotización para la JA por voluntad del trabajador es de:",
+            options: [
+                "35 años.",
+                "38 años.",
+                "37 años y 9 meses (en 2025).",
+                "15 años."
+            ],
+            answer: 2,
+            justification: "La JA por cese voluntario exige una carencia de cotización de 37 años y 9 meses en 2025 (Art. 207.1 TRLGSS, en relación a la DT). *Nota: Este dato varía anualmente.*",
+            article: "Art. 207.1 TRLGSS",
+            topic: "Jubilación Anticipada Voluntaria - Carencia"
+        },
+        {
+            q: "En el caso de la JA por causa no imputable al trabajador (despido objetivo, ERE, etc.), el adelanto máximo de la edad ordinaria es de:",
+            options: [
+                "2 años.",
+                "4 años.",
+                "1 año.",
+                "3 años."
+            ],
+            answer: 1,
+            justification: "La JA por causas no imputables (cese involuntario) permite adelantar hasta 4 años la edad ordinaria (Art. 208 TRLGSS).",
+            article: "Art. 208 TRLGSS",
+            topic: "Jubilación Anticipada Involuntaria - Adelanto"
+        },
+        {
+            q: "¿La JA por cese involuntario exige una carencia de cotización igual o superior a la JA por voluntad del trabajador?",
+            options: [
+                "Sí, el requisito de cotización es el mismo.",
+                "No, se exige una carencia inferior de 33 años.",
+                "Solo se exige la carencia mínima de 15 años.",
+                "Solo se exige 35 años de cotización."
+            ],
+            answer: 1,
+            justification: "La JA por causas no imputables exige una carencia mínima de 33 años de cotización efectiva (Art. 208.1.b TRLGSS).",
+            article: "Art. 208.1.b TRLGSS",
+            topic: "Jubilación Anticipada Involuntaria - Carencia"
+        },
+        {
+            q: "En la Jubilación Demorada (JD), ¿el porcentaje adicional (porcentaje por año) de incremento en la pensión se aplica sobre:",
+            options: [
+                "La base de cotización de los últimos 25 años.",
+                "El importe de la pensión inicial.",
+                "El 100% de la Base Reguladora.",
+                "El importe del Complemento a Mínimos."
+            ],
+            answer: 1,
+            justification: "El complemento por JD se aplica sobre el importe de la pensión inicial, con un porcentaje variable según los años cotizados (Art. 210 bis TRLGSS).",
+            article: "Art. 210 bis TRLGSS",
+            topic: "Jubilación Demorada - Complemento"
+        },
+        {
+            q: "¿La Jubilación Parcial (JP) es compatible con el contrato de trabajo a tiempo parcial?",
+            options: [
+                "No, es incompatible.",
+                "Sí, pero solo si es con reducción de jornada superior al 75%.",
+                "Sí, con reducción de jornada y salario en los términos de la ley.",
+                "Sí, siempre que el trabajador sustituto sea un nuevo contratado."
+            ],
+            answer: 2,
+            justification: "La JP es compatible con el trabajo a tiempo parcial, con una reducción de jornada y salario que varía entre un mínimo y un máximo (Art. 215 TRLGSS).",
+            article: "Art. 215.1 TRLGSS",
+            topic: "Jubilación Parcial - Compatibilidad"
+        },
+        {
+            q: "En el supuesto de JP con contrato de relevo, ¿el porcentaje máximo de jornada que puede realizar el trabajador jubilado parcial es (en general):",
+            options: [
+                "50% de la jornada.",
+                "75% de la jornada.",
+                "25% de la jornada.",
+                "85% de la jornada."
+            ],
+            answer: 3,
+            justification: "El jubilado parcial (con contrato de relevo) puede realizar hasta un 50% de la jornada (Art. 215.2 TRLGSS, pero el tope máximo de la reducción es 75%, por lo que solo realiza el 25% de la jornada. Si no hay contrato de relevo, el tope de reducción es del 75%). *Nota: El porcentaje de actividad máxima del jubilado es el 50% para la opción general. El 85% se reserva a casos especiales.*",
+            article: "Art. 215.2 TRLGSS",
+            topic: "Jubilación Parcial - Jornada Máxima"
+        },
+        {
+            q: "La Jubilación Flexible (JF) permite compatibilizar la pensión de jubilación ordinaria con un contrato a tiempo parcial con una reducción de jornada de entre:",
+            options: [
+                "Mínimo 50% y máximo 75%.",
+                "Mínimo 25% y máximo 50%.",
+                "Mínimo 25% y máximo 50%.",
+                "Mínimo 50% y máximo 75%."
+            ],
+            answer: 2,
+            justification: "La JF (una vez ya jubilado) es compatible con un contrato a tiempo parcial con una reducción de jornada entre el 25% y el 50% (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Flexible - Reducción Jornada"
+        },
+        {
+            q: "¿La aplicación de los coeficientes reductores por JA por cese involuntario da lugar a una pensión inferior a la mínima legal?",
+            options: [
+                "Sí, siempre.",
+                "No, se garantiza el importe mínimo legal.",
+                "Sí, si la carencia de cotización es inferior a 35 años.",
+                "No, salvo que la BR sea inferior al SMI."
+            ],
+            answer: 1,
+            justification: "La pensión resultante de aplicar los coeficientes de reducción no podrá ser inferior a la cuantía mínima de la pensión de jubilación (Art. 208.2 TRLGSS).",
+            article: "Art. 208.2 TRLGSS",
+            topic: "Jubilación Anticipada Involuntaria - Mínimo"
+        },
+        {
+            q: "¿Quién abona la pensión del trabajador jubilado parcialmente (con contrato de relevo)?",
+            options: [
+                "El empresario.",
+                "La Mutua Colaboradora con la SS.",
+                "La Entidad Gestora (INSS).",
+                "El SEPE."
+            ],
+            answer: 2,
+            justification: "La parte de la pensión de jubilación parcial es abonada por la Entidad Gestora (INSS) (Art. 215 TRLGSS).",
+            article: "Art. 215 TRLGSS",
+            topic: "Jubilación Parcial - Entidad Gestora"
+        },
+
+        // III. COMPATIBILIDADES E INCOMPATIBILIDADES
+        {
+            q: "La pensión de jubilación contributiva es, con carácter general, incompatible con:",
+            options: [
+                "El trabajo por cuenta propia o ajena.",
+                "La percepción de rentas del capital mobiliario.",
+                "La pensión de viudedad.",
+                "El complemento de maternidad."
+            ],
+            answer: 0,
+            justification: "La pensión de jubilación es, en principio, incompatible con cualquier trabajo del pensionista, salvo las excepciones legales (Art. 213.1 TRLGSS).",
+            article: "Art. 213.1 TRLGSS",
+            topic: "Jubilación - Incompatibilidad General"
+        },
+        {
+            q: "¿La pensión de jubilación contributiva es compatible con la realización de trabajos por cuenta propia o ajena si la pensión es inferior al SMI?",
+            options: [
+                "No, es incompatible en todo caso.",
+                "Sí, siempre que no superen el SMI, en cómputo anual.",
+                "Sí, siempre que sea un trabajo a tiempo parcial.",
+                "Solo si es para trabajos artísticos o de carácter esporádico."
+            ],
+            answer: 1,
+            justification: "Se permite la compatibilidad si los ingresos por trabajo no superan el SMI en cómputo anual, previa comunicación al INSS (Art. 213.4 TRLGSS).",
+            article: "Art. 213.4 TRLGSS",
+            topic: "Jubilación - Compatibilidad SMI"
+        },
+        {
+            q: "La Jubilación Activa (JA) permite compatibilizar el cobro de la pensión con el trabajo por cuenta propia o ajena. ¿Qué porcentaje de la pensión se percibe?",
+            options: [
+                "100% de la pensión, si es autónomo.",
+                "50% de la pensión.",
+                "El 75% de la pensión.",
+                "El 60% de la pensión."
+            ],
+            answer: 1,
+            justification: "En la Jubilación Activa, el pensionista tiene derecho al 50% de la pensión (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Activa - Cuantía Pensión"
+        },
+        {
+            q: "Para acceder a la Jubilación Activa, el pensionista debe haber cumplido la edad legal de jubilación ordinaria y haber acreditado una carencia de cotización superior a la exigida para el 100% de la BR, que es:",
+            options: [
+                "37 años cotizados.",
+                "Haber cotizado lo suficiente para el 100% de la BR (38 años en 2027).",
+                "40 años cotizados.",
+                "La mínima de 15 años."
+            ],
+            answer: 1,
+            justification: "Se exige que el pensionista haya alcanzado la edad ordinaria y el porcentaje del 100% de la BR (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Activa - Requisito 100% BR"
+        },
+        {
+            q: "Durante la Jubilación Activa, ¿la cotización por Contingencias Comunes del trabajador se reduce a:",
+            options: [
+                "El 50% de la base mínima.",
+                "Solo por IT y Contingencias Profesionales.",
+                "No existe cotización durante la JA.",
+                "El 100% de la BR."
+            ],
+            answer: 1,
+            justification: "Durante la JA, solo se cotiza por Incapacidad Temporal y Contingencias Profesionales (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Activa - Cotización"
+        },
+        {
+            q: "¿La pensión de jubilación es compatible con la percepción de la pensión de Incapacidad Permanente Total (IPT)?",
+            options: [
+                "Sí, son siempre compatibles.",
+                "No, es incompatible, salvo que se opte por la de jubilación.",
+                "Sí, pero solo si la IPT deriva de Accidente de Trabajo.",
+                "Solo si la pensión de jubilación es inferior al SMI."
+            ],
+            answer: 1,
+            justification: "La pensión de jubilación es incompatible con la pensión de IPT (Art. 163 TRLGSS).",
+            article: "Art. 163 TRLGSS",
+            topic: "Jubilación - Incompatibilidad con IPT"
+        },
+        {
+            q: "La pensión de jubilación contributiva es compatible con la pensión de viudedad, si se cumplen los requisitos de:",
+            options: [
+                "Carencia de rentas.",
+                "La pensión de viudedad no puede superar el límite máximo.",
+                "El régimen general y el régimen especial, sin superposición de cotizaciones.",
+                "Cada una de las prestaciones."
+            ],
+            answer: 3,
+            justification: "La jubilación es compatible con viudedad, siempre que se reúnan los requisitos para ser beneficiario de cada una (Art. 163 TRLGSS).",
+            article: "Art. 163 TRLGSS",
+            topic: "Jubilación - Compatibilidad con Viudedad"
+        },
+        {
+            q: "Si un trabajador en JF realiza una jornada del 40%, ¿qué porcentaje de su pensión de jubilación percibe?",
+            options: [
+                "El 60% de la pensión.",
+                "El 40% de la pensión.",
+                "El 100% de la pensión.",
+                "El 50% de la pensión."
+            ],
+            answer: 0,
+            justification: "Si trabaja el 40%, percibe el 60% de la pensión (100% - 40%) (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Flexible - Cálculo Pensión"
+        },
+        {
+            q: "¿El trabajador autónomo tiene acceso a la Jubilación Activa?",
+            options: [
+                "No, solo para el Régimen General.",
+                "Sí, si cumple los requisitos de edad y el 100% de la BR.",
+                "Sí, pero solo si contrata a un trabajador.",
+                "No, es incompatible con la actividad por cuenta propia."
+            ],
+            answer: 2,
+            justification: "El autónomo que se acoja a la JA deberá contratar a un trabajador (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Activa - Autónomo"
+        },
+        {
+            q: "En el caso de la Jubilación Anticipada Involuntaria, ¿qué debe hacer el trabajador con respecto a la inscripción como demandante de empleo?",
+            options: [
+                "Estar inscrito durante 6 meses inmediatamente anteriores a la solicitud.",
+                "Estar inscrito durante 3 meses inmediatamente anteriores a la solicitud.",
+                "No es un requisito.",
+                "Estar inscrito durante 12 meses ininterrumpidos."
+            ],
+            answer: 1,
+            justification: "Se exige estar inscrito como demandante de empleo durante al menos 6 meses inmediatamente anteriores a la solicitud (Art. 208.1.a TRLGSS).",
+            article: "Art. 208.1.a TRLGSS",
+            topic: "Jubilación Anticipada Involuntaria - Demanda Empleo"
+        },
+
+        // IV. OTRAS PREGUNTAS CLAVE
+        {
+            q: "¿La pensión de jubilación contributiva se abona en 12 o 14 pagas?",
+            options: [
+                "12 pagas, por ser contributiva.",
+                "14 pagas, con dos pagas extraordinarias en junio y noviembre.",
+                "12 pagas más un complemento anual.",
+                "Depende del tiempo de cotización."
+            ],
+            answer: 1,
+            justification: "La pensión se abona en 14 pagas (12 mensuales y 2 extraordinarias en junio y noviembre) (Art. 211.2 TRLGSS).",
+            article: "Art. 211.2 TRLGSS",
+            topic: "Jubilación - Pago y Pagas Extras"
+        },
+        {
+            q: "El complemento de maternidad por brecha de género se añade a la pensión de jubilación desde:",
+            options: [
+                "Enero de 2021.",
+                "Marzo de 2017.",
+                "Enero de 2023.",
+                "El inicio de la pensión."
+            ],
+            answer: 0,
+            justification: "El complemento de maternidad (ahora por brecha de género) se introdujo en enero de 2021 (Art. 60 TRLGSS).",
+            article: "Art. 60 TRLGSS",
+            topic: "Jubilación - Complemento Brecha de Género"
+        },
+        {
+            q: "¿El subsidio para mayores de 52 años es compatible con la jubilación?",
+            options: [
+                "Sí, es compatible.",
+                "No, el subsidio se extingue al alcanzar la edad de jubilación.",
+                "Sí, pero solo al 50%.",
+                "Solo si la jubilación es inferior a la mínima."
+            ],
+            answer: 1,
+            justification: "El subsidio para mayores de 52 años se mantiene hasta alcanzar la edad ordinaria de jubilación (Art. 276.1.e TRLGSS).",
+            article: "Art. 276.1.e TRLGSS",
+            topic: "Jubilación - Compatibilidad con Subsidio 52"
+        },
+        {
+            q: "¿La persona que accede a la jubilación parcial debe tener un contrato a tiempo completo o parcial antes de la jubilación?",
+            options: [
+                "A tiempo completo.",
+                "A tiempo parcial.",
+                "Es indiferente.",
+                "A tiempo completo, salvo el caso de la JA sin contrato de relevo."
+            ],
+            answer: 3,
+            justification: "Para la JP con contrato de relevo se exige estar contratado a tiempo completo. Si la jubilación parcial se produce sin contrato de relevo, el trabajador deberá haber estado a tiempo completo o parcial (Art. 215 TRLGSS).",
+            article: "Art. 215 TRLGSS",
+            topic: "Jubilación Parcial - Tipo de Contrato Previo"
+        },
+        {
+            q: "¿Cómo se actualizan anualmente las pensiones de jubilación contributivas?",
+            options: [
+                "Según la inflación media de los 12 meses anteriores.",
+                "Según el IPC del mes de noviembre.",
+                "Según la revalorización fijada en los Presupuestos Generales del Estado (PGE).",
+                "Según el promedio de las Bases de Cotización."
+            ],
+            answer: 0,
+            justification: "Las pensiones se revalorizan anualmente con el valor medio del IPC de los 12 meses anteriores a diciembre (Art. 58.2 TRLGSS).",
+            article: "Art. 58.2 TRLGSS",
+            topic: "Jubilación - Revalorización"
+        },
+        {
+            q: "El coeficiente reductor por cada trimestre de adelanto en la JA por cese voluntario, para cotizaciones superiores a 44 años y 6 meses, es del:",
+            options: [
+                "0,50% por trimestre (2,0% anual).",
+                "0,58% por trimestre.",
+                "0,62% por trimestre.",
+                "El 0,50% es el máximo."
+            ],
+            answer: 0,
+            justification: "El coeficiente es el 0,50% por trimestre para cotizaciones superiores a 44 años y 6 meses (Art. 207.2 TRLGSS).",
+            article: "Art. 207.2 TRLGSS",
+            topic: "Jubilación Anticipada Voluntaria - Coeficiente Máximo"
+        },
+        {
+            q: "Si un trabajador en situación de Jubilación Demorada (JD) elige la opción de un pago único, ¿cuál es el requisito de cotización para que el pago sea el máximo posible (el 4% adicional)?",
+            options: [
+                "44 años y 6 meses cotizados.",
+                "Más de 35 años cotizados.",
+                "40 años cotizados.",
+                "15 años cotizados."
+            ],
+            answer: 0,
+            justification: "Si cotizó más de 44 años y 6 meses, la cuantía adicional se abona en un pago único de 4% de la BR (Art. 210 bis TRLGSS).",
+            article: "Art. 210 bis TRLGSS",
+            topic: "Jubilación Demorada - Pago Único"
+        },
+        {
+            q: "¿La pensión de jubilación no contributiva se gestiona por el INSS?",
+            options: [
+                "Sí, siempre.",
+                "No, se gestiona por las CCAA.",
+                "Se gestiona por el SEPE.",
+                "Se gestiona por la TGSS."
+            ],
+            answer: 1,
+            justification: "Las pensiones no contributivas (Jubilación e Invalidez) se gestionan por las Comunidades Autónomas (Art. 377 TRLGSS).",
+            article: "Art. 377 TRLGSS",
+            topic: "Jubilación No Contributiva - Gestión"
+        },
+        {
+            q: "En el Régimen General, para calcular la Base Reguladora, los meses sin obligación de cotizar (lagunas) se integran con:",
+            options: [
+                "El 100% de la base mínima de cotización.",
+                "El 50% de la base mínima de cotización.",
+                "El 100% de la base mínima, excepto los 48 primeros meses que se integran con el 50% de la base mínima.",
+                "La base de cotización de 1997."
+            ],
+            answer: 2,
+            justification: "Los 48 primeros meses se integran con el 100% de la base mínima y el resto con el 50% de la base mínima (Art. 209.1 TRLGSS).",
+            article: "Art. 209.1 TRLGSS",
+            topic: "Jubilación - Lagunas de Cotización"
+        },
+        {
+            q: "Si un trabajador autónomo se jubila de forma anticipada por cese involuntario (económico), ¿la ley le aplica los mismos coeficientes reductores que al Régimen General?",
+            options: [
+                "Sí, exactamente los mismos.",
+                "No, el autónomo no puede acceder a la JA por cese involuntario.",
+                "Sí, pero se le aplica una reducción menor.",
+                "No, solo puede acceder a la JA por cese voluntario."
+            ],
+            answer: 1,
+            justification: "El autónomo, con carácter general, no puede acceder a la Jubilación Anticipada Involuntaria, solo a la voluntaria (Art. 207 TRLGSS).",
+            article: "Art. 207 TRLGSS",
+            topic: "Jubilación Anticipada - Autónomos"
+        },
+        {
+            q: "¿La solicitud de la pensión de jubilación puede presentarse con una antelación máxima de 3 meses a la fecha del cese?",
+            options: [
+                "No, solo se puede presentar el mismo día del cese o después.",
+                "Sí, si se está en alta.",
+                "No, la ley no establece un plazo máximo de antelación.",
+                "Sí, con el certificado del empresario."
+            ],
+            answer: 1,
+            justification: "La solicitud puede presentarse hasta 3 meses antes del cese, si se está en alta o AASC (Art. 211.1 TRLGSS).",
+            article: "Art. 211.1 TRLGSS",
+            topic: "Jubilación - Plazo Solicitud"
+        },
+        {
+            q: "¿El periodo de cotización exigido para la jubilación puede cubrirse computando cotizaciones de distintos regímenes?",
+            options: [
+                "Sí, por la regla de la totalización, si no se superponen.",
+                "No, la jubilación solo se reconoce en el régimen que cotizó más tiempo.",
+                "Sí, siempre que no se superpongan en al menos 15 años.",
+                "Sí, por la totalización de periodos, de acuerdo con las normas de cómputo recíproco."
+            ],
+            answer: 3,
+            justification: "Sí, se puede por la totalización de periodos (Art. 205.3 TRLGSS).",
+            article: "Art. 205.3 TRLGSS",
+            topic: "Jubilación - Cómputo Recíproco"
+        },
+        {
+            q: "¿Cuál es el efecto de la Jubilación Demorada (JD) en la pensión de jubilación?",
+            options: [
+                "Una reducción del 2% por cada año de demora.",
+                "Un incremento adicional del 4% (mínimo) por cada año completo que se demore la jubilación.",
+                "La pensión se mantiene igual, pero se abona en 12 pagas.",
+                "Permite al trabajador recibir el 100% de la BR."
+            ],
+            answer: 1,
+            justification: "La JD conlleva un incremento de la pensión (Art. 210 bis TRLGSS).",
+            article: "Art. 210 bis TRLGSS",
+            topic: "Jubilación Demorada - Efecto"
+        },
+        {
+            q: "El pensionista que se acoge a la Jubilación Activa (JA) tiene que elegir obligatoriamente entre el 50% de la pensión o el trabajo, si es autónomo.",
+            options: [
+                "Verdadero.",
+                "Falso, percibe el 50% de la pensión y el 100% del salario.",
+                "Falso, el autónomo debe contratar a un trabajador para acceder a la JA.",
+                "Verdadero, si no contrata."
+            ],
+            answer: 2,
+            justification: "El autónomo debe contratar a un trabajador para acceder a la JA (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Activa - Autónomos Requisito"
+        },
+        {
+            q: "En la Jubilación Parcial, la parte de la pensión correspondiente a la jornada no trabajada se calcula aplicando:",
+            options: [
+                "El porcentaje de reducción de jornada a la BR.",
+                "El 100% de la BR, independientemente de la jornada.",
+                "El 50% de la BR.",
+                "El porcentaje del 70% de la BR."
+            ],
+            answer: 0,
+            justification: "El importe de la pensión es la parte proporcional (porcentaje de reducción de jornada) a la BR (Art. 215.1 TRLGSS).",
+            article: "Art. 215.1 TRLGSS",
+            topic: "Jubilación Parcial - Cálculo Pensión"
+        },
+        {
+            q: "Si un trabajador se jubila de forma anticipada por cese voluntario, ¿el importe de su pensión será inferior a si se jubila ordinariamente?",
+            options: [
+                "No, si ha cotizado lo suficiente.",
+                "Sí, se le aplican coeficientes reductores por cada trimestre de adelanto.",
+                "Solo si la cotización es inferior a 35 años.",
+                "No, la JA es una opción de mejora."
+            ],
+            answer: 1,
+            justification: "Sí, se le aplican los coeficientes reductores correspondientes por cada trimestre de adelanto (Art. 207.2 TRLGSS).",
+            article: "Art. 207.2 TRLGSS",
+            topic: "Jubilación Anticipada Voluntaria - Reducción"
+        },
+        {
+            q: "El requisito de carencia de rentas para el complemento a mínimos de la pensión de jubilación se establece en:",
+            options: [
+                "El 100% del SMI anual.",
+                "Un límite de rendimientos anuales, revisado anualmente en los PGE.",
+                "El 75% del IPREM.",
+                "No hay límite de rentas."
+            ],
+            answer: 1,
+            justification: "El límite de rentas se fija anualmente para el complemento a mínimos (Art. 60 TRLGSS).",
+            article: "Art. 60 TRLGSS",
+            topic: "Jubilación - Complemento Mínimo (Rentas)"
+        },
+        {
+            q: "¿La jubilación es compatible con el desempeño de un cargo público?",
+            options: [
+                "No, nunca.",
+                "Sí, si el cargo es de carácter no retribuido.",
+                "Sí, si el salario no supera el SMI.",
+                "Solo si el cargo público es a tiempo parcial."
+            ],
+            answer: 0,
+            justification: "La pensión de jubilación es incompatible con cualquier trabajo remunerado o no remunerado que implique la inclusión en algún régimen de la SS, como lo es un cargo público (Art. 213 TRLGSS).",
+            article: "Art. 213 TRLGSS",
+            topic: "Jubilación - Incompatibilidad Cargo Público"
+        },
+        {
+            q: "La Jubilación Activa (JA) puede ser total (100% de la pensión) si el trabajador por cuenta propia o ajena:",
+            options: [
+                "Cumple 68 años de edad.",
+                "Contrata a un trabajador, sin reducción de jornada.",
+                "Se jubila de forma demorada.",
+                "No, nunca puede ser del 100%."
+            ],
+            answer: 0,
+            justification: "A partir de 68 años, el pensionista que acceda a la JA tiene derecho al 100% de la pensión (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Activa - 100% Pensión"
+        },
+        {
+            q: "En el Régimen General, los 2 años de cotización que deben estar en los 15 años inmediatamente anteriores al hecho causante deben ser:",
+            options: [
+                "Continuos.",
+                "Aislados, pero dentro del periodo.",
+                "Continuos o no, pero dentro del periodo de 15 años.",
+                "Continuos y en los últimos 2 años."
+            ],
+            answer: 2,
+            justification: "Los 2 años pueden ser continuos o no, pero deben estar dentro del periodo de 15 años (Art. 205.1 TRLGSS).",
+            article: "Art. 205.1 TRLGSS",
+            topic: "Jubilación Ordinaria - Carencia Específica (Continuidad)"
+        },
+        {
+            q: "Si la Base Reguladora de un trabajador es 2.500 euros y el límite máximo de pensión es 3.000 euros, ¿cuánto cobrará el trabajador que ha cotizado lo suficiente para el 100% de la BR?",
+            options: [
+                "2.500 euros.",
+                "3.000 euros (el límite máximo).",
+                "El límite mínimo legal.",
+                "2.000 euros (el 80% de la BR)."
+            ],
+            answer: 0,
+            justification: "Al ser la BR (2.500 €) inferior al límite máximo (3.000 €), el pensionista percibe el 100% de su BR (Art. 209 TRLGSS).",
+            article: "Art. 209 TRLGSS",
+            topic: "Jubilación - Cálculo Pensión (Límite)"
+        },
+        {
+            q: "¿La pensión de jubilación contributiva es embargable?",
+            options: [
+                "Sí, siempre.",
+                "No, nunca.",
+                "Sí, pero solo en la parte que excede de la cuantía inembargable (SMI).",
+                "Solo si la deuda es con la Seguridad Social."
+            ],
+            answer: 2,
+            justification: "Las pensiones son inembargables hasta la cuantía del SMI (Art. 44 de la Ley General Tributaria).",
+            article: "Art. 44 LGT",
+            topic: "Jubilación - Embargabilidad"
+        },
+        {
+            q: "El trabajador que se jubila de forma demorada (JD) puede elegir entre 3 opciones de mejora, ¿cuál de las siguientes NO es una opción?",
+            options: [
+                "Un porcentaje adicional de pensión.",
+                "Un pago único por la demora.",
+                "Una reducción de los coeficientes reductores por jubilación anticipada.",
+                "Una combinación del porcentaje adicional y el pago único."
+            ],
+            answer: 2,
+            justification: "Las opciones son: porcentaje adicional, pago único o una combinación. La reducción de coeficientes no se aplica aquí (Art. 210 bis TRLGSS).",
+            article: "Art. 210 bis TRLGSS",
+            topic: "Jubilación Demorada - Opciones de Mejora"
+        },
+        {
+            q: "En la Jubilación Parcial con contrato de relevo, el contrato del relevista debe celebrarse por una duración:",
+            options: [
+                "Indefinida o al menos igual al tiempo que le falta al jubilado parcial para la JO.",
+                "Siempre indefinida.",
+                "Al menos de 6 meses.",
+                "Al menos de 1 año."
+            ],
+            answer: 0,
+            justification: "El contrato de relevo debe ser indefinido o de duración determinada al menos igual al tiempo que falte al jubilado para alcanzar la edad ordinaria (Art. 215.2 TRLGSS).",
+            article: "Art. 215.2 TRLGSS",
+            topic: "Jubilación Parcial - Contrato de Relevo"
+        },
+        {
+            q: "¿El trabajador en la situación de desempleo con subsidio de mayores de 52 años es considerado en AASC (Alta Asimilada sin Obligación de Cotizar)?",
+            options: [
+                "Sí, siempre.",
+                "No, está en alta real.",
+                "No, no es considerado en AASC.",
+                "Sí, pero solo a efectos de jubilación."
+            ],
+            answer: 0,
+            justification: "Sí, el tiempo de subsidio para mayores de 52 años se considera AASC (Art. 267 TRLGSS).",
+            article: "Art. 267 TRLGSS",
+            topic: "Jubilación - Subsidio 52 AASC"
+        },
+        {
+            q: "La pensión de jubilación no contributiva exige, entre otros requisitos, no estar en alta en la SS y tener una edad mínima de:",
+            options: [
+                "60 años.",
+                "65 años.",
+                "67 años.",
+                "66 años y 6 meses."
+            ],
+            answer: 1,
+            justification: "La pensión de jubilación no contributiva exige tener 65 años o más (Art. 370.1 TRLGSS).",
+            article: "Art. 370.1 TRLGSS",
+            topic: "Jubilación No Contributiva - Edad"
+        },
+        {
+            q: "¿El trabajador puede solicitar la pensión de jubilación si está en situación de Incapacidad Temporal (IT)?",
+            options: [
+                "No, debe obtener el alta médica antes.",
+                "Sí, el hecho causante se entiende producido el día anterior al inicio de la IT.",
+                "Sí, pero la pensión se reduce al 50%.",
+                "Sí, pero debe renunciar a la IT."
+            ],
+            answer: 0,
+            justification: "Para acceder a la jubilación, el trabajador debe estar en situación de alta, AASC o cese en el trabajo. La IT es una suspensión del trabajo, no un cese (Art. 205 TRLGSS).",
+            article: "Art. 205 TRLGSS",
+            topic: "Jubilación - IT"
+        },
+        {
+            q: "La Jubilación Anticipada por razón de la actividad, por ejemplo, para mineros o personal de vuelo, permite un adelanto máximo de:",
+            options: [
+                "2 años.",
+                "4 años.",
+                "La ley fija coeficientes reductores en función de la actividad.",
+                "No hay límite de adelanto."
+            ],
+            answer: 2,
+            justification: "Se aplican coeficientes reductores por la actividad, sin que la edad pueda ser inferior a los 52 años (Art. 206 TRLGSS).",
+            article: "Art. 206 TRLGSS",
+            topic: "Jubilación Anticipada por Actividad - Adelanto"
+        },
+        {
+            q: "El trabajador que, a la edad de jubilación, no tiene 15 años cotizados, ¿a qué tiene derecho?",
+            options: [
+                "Pensión contributiva reducida.",
+                "Pensión no contributiva si cumple los requisitos de rentas.",
+                "Subsidio para mayores de 52 años.",
+                "Ninguna prestación de la SS."
+            ],
+            answer: 1,
+            justification: "Si no tiene derecho a la contributiva, puede acceder a la no contributiva si cumple los requisitos de rentas (Art. 370 TRLGSS).",
+            article: "Art. 370 TRLGSS",
+            topic: "Jubilación - Sin Carencia"
+        },
+        {
+            q: "El requisito de 'estar en alta' o AASC se exige en el momento de:",
+            options: [
+                "La solicitud.",
+                "La fecha de nacimiento.",
+                "El cese de la actividad (hecho causante).",
+                "El cumplimiento de la edad legal."
+            ],
+            answer: 2,
+            justification: "El requisito de alta o AASC debe cumplirse en el momento del hecho causante (Art. 205.1.a TRLGSS).",
+            article: "Art. 205.1.a TRLGSS",
+            topic: "Jubilación - Requisito de Alta"
+        },
+        {
+            q: "La Jubilación Activa (JA) exige que el trabajo que se realiza sea en el mismo o diferente régimen de la SS, pero siempre:",
+            options: [
+                "A tiempo parcial.",
+                "A tiempo completo.",
+                "Con una duración de al menos 1 año.",
+                "A tiempo parcial o completo, dependiendo del régimen."
+            ],
+            answer: 3,
+            justification: "La JA es compatible con cualquier trabajo, a tiempo parcial o completo (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Activa - Tipo de Trabajo"
+        },
+        {
+            q: "Si un pensionista de jubilación fallece, ¿la pensión se extingue y da lugar a prestaciones de Muerte y Supervivencia?",
+            options: [
+                "No, se extingue y no genera nuevas prestaciones.",
+                "Sí, siempre que el cónyuge o pareja de hecho cumpla los requisitos.",
+                "Sí, si el fallecimiento ocurre antes de los 5 años de jubilación.",
+                "No, solo si el cónyuge tiene más de 65 años."
+            ],
+            answer: 1,
+            justification: "El fallecimiento del pensionista extingue la jubilación y genera, si se cumplen los requisitos, la pensión de viudedad y/u orfandad (Art. 222 TRLGSS).",
+            article: "Art. 222 TRLGSS",
+            topic: "Jubilación - Extinción por Muerte"
+        },
+        {
+            q: "¿La jubilación forzosa por edad, cuando se exige por convenio colectivo, puede ser anterior a la edad ordinaria?",
+            options: [
+                "Sí, si el trabajador tiene el 100% de la BR.",
+                "No, la edad de jubilación forzosa no puede ser inferior a la ordinaria.",
+                "Sí, si el convenio lo permite.",
+                "Sí, si es por causas objetivas."
+            ],
+            answer: 1,
+            justification: "La jubilación forzosa por edad no puede ser anterior a la edad legal de jubilación (Art. 215 TRLGSS, en relación a los ERE).",
+            article: "Art. 215 TRLGSS",
+            topic: "Jubilación Forzosa - Edad"
+        },
+        {
+            q: "¿En la Jubilación Flexible, si el trabajador trabaja el 50% de la jornada, cuánto cotiza la empresa?",
+            options: [
+                "Por el 100% de la BR.",
+                "Por el 50% de la BR (la jornada trabajada).",
+                "Por el 100% de la BR mínima.",
+                "No hay cotización."
+            ],
+            answer: 1,
+            justification: "La cotización se realiza en función del trabajo realizado (50% de la BR) (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Flexible - Cotización Empresa"
+        },
+        {
+            q: "El complemento de maternidad por brecha de género se aplica si:",
+            options: [
+                "La mujer tiene dos hijos o más y una pensión superior a la mínima.",
+                "La mujer tiene un hijo o más y se ha visto perjudicada en su carrera de cotización.",
+                "El hombre tiene 4 hijos o más.",
+                "A cualquier mujer con pensión de jubilación, sin hijos."
+            ],
+            answer: 1,
+            justification: "Se aplica a mujeres con un hijo o más, que hayan visto perjudicada su carrera de cotización. También pueden percibirlo los hombres, si cumplen los requisitos (Art. 60 TRLGSS).",
+            article: "Art. 60 TRLGSS",
+            topic: "Jubilación - Complemento Brecha (Requisito)"
+        },
+        {
+            q: "Si un trabajador en JA (Jubilación Activa) aumenta su jornada de trabajo, ¿la pensión se revisa?",
+            options: [
+                "No, la pensión se fija al inicio de la JA.",
+                "Sí, la pensión se suspende.",
+                "Sí, la pensión se reduce en proporción al aumento de jornada (si pasa de 50% a menos del 100%).",
+                "Sí, pero solo si el aumento es superior al 25%."
+            ],
+            answer: 0,
+            justification: "En la Jubilación Activa, el pensionista percibe el 50% de la pensión, independientemente de la jornada de trabajo (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Activa - Revisión"
+        },
+        {
+            q: "¿La pensión de jubilación, al revalorizarse, puede superar el límite máximo de la pensión pública?",
+            options: [
+                "Sí, si la pensión es inferior al límite antes de la revalorización.",
+                "No, la revalorización se aplica hasta el límite máximo.",
+                "Sí, por la parte de las pagas extraordinarias.",
+                "No, solo por el complemento a mínimos."
+            ],
+            answer: 1,
+            justification: "La pensión no podrá superar el límite máximo anual (Art. 57 TRLGSS).",
+            article: "Art. 57 TRLGSS",
+            topic: "Jubilación - Revalorización y Límite Máximo"
+        },
+        {
+            q: "Si un trabajador tiene varias pensiones (por diferentes regímenes) y opta por una, ¿qué sucede con las cotizaciones del régimen que no ha elegido?",
+            options: [
+                "Las cotizaciones se pierden.",
+                "Las cotizaciones pueden servir para futuras prestaciones (como el desempleo).",
+                "Las cotizaciones no sirven para nada.",
+                "Las cotizaciones pueden ser devueltas al trabajador."
+            ],
+            answer: 3,
+            justification: "La ley no contempla la devolución de cotizaciones. El Art. 163 TRLGSS permite la concurrencia de pensiones o la opción por una de ellas, sin perder las cotizaciones.",
+            article: "Art. 163 TRLGSS",
+            topic: "Jubilación - Totalización (Pérdida de Cotizaciones)"
+        },
+        {
+            q: "¿La pensión de jubilación es revisable por la Entidad Gestora?",
+            options: [
+                "No, es vitalicia e irrevocable.",
+                "Sí, si se cometen errores de cálculo.",
+                "Sí, en cualquier momento si hay un cambio en las circunstancias del pensionista.",
+                "No, solo por el Tribunal Supremo."
+            ],
+            answer: 1,
+            justification: "La pensión es revisable por la Entidad Gestora si se detectan errores (Art. 212 TRLGSS).",
+            article: "Art. 212 TRLGSS",
+            topic: "Jubilación - Revisión"
+        },
+        {
+            q: "El plazo para solicitar la jubilación se considera que tiene un efecto retroactivo de:",
+            options: [
+                "3 meses antes de la solicitud, si se estaba en el hecho causante.",
+                "1 año antes de la solicitud.",
+                "6 meses antes de la solicitud.",
+                "No tiene efecto retroactivo."
+            ],
+            answer: 0,
+            justification: "El derecho nace con el hecho causante, pero el plazo máximo de retroactividad es de 3 meses antes de la solicitud (Art. 211.1 TRLGSS).",
+            article: "Art. 211.1 TRLGSS",
+            topic: "Jubilación - Retroactividad"
+        },
+        {
+            q: "En el caso de la Jubilación Demorada (JD), si el trabajador elige el porcentaje adicional, el porcentaje es:",
+            options: [
+                "El 2% de la BR por año.",
+                "El 4% de la BR por año, si tiene más de 44 años cotizados.",
+                "El 50% de la pensión.",
+                "Depende de si la pensión es inferior al SMI."
+            ],
+            answer: 1,
+            justification: "El porcentaje adicional oscila entre el 4% y el 2% por cada año de demora, dependiendo de la cotización (Art. 210 bis TRLGSS).",
+            article: "Art. 210 bis TRLGSS",
+            topic: "Jubilación Demorada - Porcentaje Adicional"
+        },
+        {
+            q: "Si un trabajador se acoge a la Jubilación Flexible (JF) con una reducción de jornada del 40%, ¿cuánto dura la reducción de la pensión?",
+            options: [
+                "Hasta que se jubile ordinariamente.",
+                "Durante el tiempo que se mantenga el contrato a tiempo parcial.",
+                "Durante 1 año.",
+                "Hasta que la pensión alcance el mínimo legal."
+            ],
+            answer: 1,
+            justification: "La reducción de la pensión se mantiene mientras dure la compatibilidad con el trabajo (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Flexible - Duración Reducción"
+        },
+        {
+            q: "La Jubilación Activa (JA) requiere que el trabajador:",
+            options: [
+                "Esté en el Régimen General.",
+                "Haya cotizado al menos 40 años.",
+                "Haya cotizado lo suficiente para el 100% de la BR.",
+                "Haya alcanzado la edad ordinaria de jubilación."
+            ],
+            answer: 3,
+            justification: "Es requisito fundamental haber alcanzado la edad ordinaria de jubilación (Art. 214.2 TRLGSS).",
+            article: "Art. 214.2 TRLGSS",
+            topic: "Jubilación Activa - Requisito Edad"
+        },
+        {
+            q: "En la Jubilación Parcial, el trabajador no tiene derecho a la pensión si:",
+            options: [
+                "No ha cotizado 15 años.",
+                "No acredita el cese en la actividad a tiempo parcial.",
+                "El contrato de relevo es inferior a 1 año.",
+                "El contrato de relevo no es indefinido."
+            ],
+            answer: 1,
+            justification: "Para el reconocimiento se requiere acreditar el cese en la actividad a tiempo parcial (Art. 215.1 TRLGSS).",
+            article: "Art. 215.1 TRLGSS",
+            topic: "Jubilación Parcial - Requisito Cese"
+        },
+        {
+            q: "La Jubilación No Contributiva se financia con:",
+            options: [
+                "Las cotizaciones de los trabajadores.",
+                "Los ingresos del Estado (Impuestos).",
+                "Las Mutuas Colaboradoras.",
+                "El Fondo de Reserva de la Seguridad Social."
+            ],
+            answer: 1,
+            justification: "Se financia con las aportaciones del Estado (Art. 135 TRLGSS).",
+            article: "Art. 135 TRLGSS",
+            topic: "Jubilación No Contributiva - Financiación"
+        },
+        {
+            q: "La Base Reguladora de la pensión de jubilación se determina dividiendo la suma de las bases de cotización por:",
+            options: [
+                "280 (meses de cotización).",
+                "350 (meses de cotización).",
+                "300 (meses de cotización).",
+                "400 (meses de cotización)."
+            ],
+            answer: 2,
+            justification: "El periodo de cálculo es de 300 meses. Se divide entre 350, ya que las pagas extras se integran en la cotización, pero se usan 300 meses (Art. 209.1 TRLGSS).",
+            article: "Art. 209.1 TRLGSS",
+            topic: "Jubilación - BR (Divisor)"
+        },
+        {
+            q: "¿La jubilación anticipada por discapacidad (45% o más) permite un adelanto máximo de la edad ordinaria de:",
+            options: [
+                "2 años.",
+                "4 años.",
+                "La edad ordinaria se reduce aplicando coeficientes reductores.",
+                "No hay límite."
+            ],
+            answer: 2,
+            justification: "Se aplica una reducción de la edad de jubilación de 0,25 o 0,50 por cada año, dependiendo del porcentaje de discapacidad (Art. 206 TRLGSS).",
+            article: "Art. 206 TRLGSS",
+            topic: "Jubilación Anticipada por Discapacidad - Adelanto"
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let failedTopics = [];
+    let answered = false;
+    const TOTAL_QUESTIONS = questions.length; 
+
+    const quizContainer = document.getElementById('quiz-container');
+    const resultsScreen = document.getElementById('results-screen');
+    const questionText = document.getElementById('question-text');
+    const optionsGroup = document.getElementById('options-group');
+    const feedbackBox = document.getElementById('feedback-box');
+    const nextButton = document.getElementById('next-button');
+    const currentQSpan = document.getElementById('current-q');
+    const progressBar = document.getElementById('progress');
+    const feedbackText = document.getElementById('feedback-text');
+    const leyReference = document.getElementById('ley-reference');
+
+    // Función para mezclar las preguntas y asegurar un orden aleatorio
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+    
+    // Al inicio, mezclamos las preguntas.
+    shuffleArray(questions);
+
+    function loadQuestion() {
+        if (currentQuestionIndex >= questions.length) {
+            showResults();
+            return;
+        }
+
+        const q = questions[currentQuestionIndex];
+        
+        currentQSpan.textContent = currentQuestionIndex + 1;
+        
+        // Calcular el progreso como porcentaje del total de preguntas
+        progressBar.style.width = ((currentQuestionIndex / questions.length) * 100) + '%';
+        
+        questionText.innerHTML = `[${q.topic}] - ${q.q}`;
+        optionsGroup.innerHTML = '';
+        feedbackBox.style.display = 'none';
+        nextButton.style.display = 'none';
+        answered = false;
+
+        const optionLabels = ['A', 'B', 'C', 'D'];
+        
+        q.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerHTML = `${optionLabels[index]}. ${option}`; 
+            button.setAttribute('data-index', index);
+            button.onclick = () => selectAnswer(index);
+            optionsGroup.appendChild(button);
+        });
+    }
+
+    function selectAnswer(selectedIndex) {
+        if (answered) return;
+        answered = true;
+
+        const q = questions[currentQuestionIndex];
+        const buttons = optionsGroup.querySelectorAll('button');
+        const isCorrect = selectedIndex === q.answer;
+
+        buttons.forEach((button, index) => {
+            button.disabled = true;
+            if (index === q.answer) {
+                button.classList.add('correct');
+            } else if (index === selectedIndex) {
+                button.classList.add('incorrect');
+            }
+        });
+
+        if (isCorrect) {
+            score++;
+            feedbackBox.classList.remove('incorrect-feedback');
+            feedbackBox.classList.add('correct-feedback');
+            document.getElementById('feedback-title').innerHTML = `✅ **¡Respuesta Correcta!**`;
+        } else {
+            // Track failed article and topic/concept for final review
+            if (!failedTopics.some(item => item.article === q.article)) {
+                failedTopics.push({
+                    topic: q.topic,
+                    article: q.article
+                });
+            }
+            feedbackBox.classList.remove('correct-feedback');
+            feedbackBox.classList.add('incorrect-feedback');
+            document.getElementById('feedback-title').innerHTML = `❌ **¡Respuesta Incorrecta!**`;
+        }
+        
+        // Agregando la justificación y la referencia legal
+        feedbackText.innerHTML = `<strong>Justificación:</strong> ${q.justification}`;
+        leyReference.textContent = `🚨 Artículo para Revisar: ${q.article}`;
+        
+        feedbackBox.style.display = 'block';
+        nextButton.style.display = 'block';
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        loadQuestion();
+    }
+
+    function showResults() {
+        quizContainer.style.display = 'none';
+        resultsScreen.style.display = 'block';
+
+        const percentage = Math.round((score / questions.length) * 100);
+        document.getElementById('final-score').textContent = score;
+        document.getElementById('final-percentage').textContent = percentage + '%';
+        progressBar.style.width = '100%';
+
+        const messageElement = document.getElementById('final-message');
+        if (percentage >= 80) {
+            messageElement.innerHTML = `**¡RENDIMIENTO EXCEPCIONAL!** Tienes un dominio sobresaliente (${percentage}% de aciertos) en el Tema 5.`;
+            messageElement.style.backgroundColor = '#d4edda';
+            messageElement.style.color = '#155724';
+        } else if (percentage >= 50) {
+            messageElement.innerHTML = `**¡BUEN TRABAJO!** Has superado el desafío (${percentage}% de aciertos). Revisa los conceptos listados para afianzar el conocimiento.`;
+            messageElement.style.backgroundColor = '#fff3cd';
+            messageElement.style.color = '#856404';
+        } else {
+            messageElement.innerHTML = `**¡Ánimo!** Toca reforzar la materia (${percentage}% de aciertos). Es fundamental repasar las carencias, límites y las compatibilidades de la jubilación.`;
+            messageElement.style.backgroundColor = '#f8d7da';
+            messageElement.style.color = '#721c24';
+        }
+
+        const repasoList = document.getElementById('repaso-list');
+        repasoList.innerHTML = '';
+        
+        if (failedTopics.length > 0) {
+            // Eliminar duplicados en failedTopics por 'article'
+            const uniqueFailedTopics = failedTopics.filter((item, index, self) =>
+                index === self.findIndex((t) => (
+                    t.article === item.article
+                ))
+            );
+
+            uniqueFailedTopics.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `🚨 ${item.topic} - Revisar: ${item.article}`;
+                repasoList.appendChild(li);
+            });
+        } else {
+            repasoList.innerHTML = '<li>¡No tienes temas de repaso pendientes! ¡Resultado impecable!</li>';
+        }
+    }
+
+    nextButton.addEventListener('click', nextQuestion);
+
+    // Initial load
+    loadQuestion();
+</script>
+
+</body>
+</html>
